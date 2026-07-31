@@ -1,0 +1,16 @@
+// DATOS PERSONALES
+export const profile = {
+    name: "Juan Sebastián Toapanta",
+    initials: "S29",
+    role: "Software Developer",
+    email: "sebas29t@gmail.com",
+    
+    github: "https://github.com/sebxs29",
+    linkedin: "https://www.linkedin.com/",
+
+    location: "Quito, Ecuador",
+
+    available: true,
+
+    resume: "/cv.pdf",
+}

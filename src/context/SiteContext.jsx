@@ -30,6 +30,12 @@ export function SiteProvider ({children}) {
 
     // CUANDO CAMBIA EL TEMA
     useEffect(() => {
+        document.documentElement.classList.toggle("dark", theme === "dark")
+        localStorage.setItem("theme", theme)
+    }, [theme])
+
+    // CUANDO CAMBIA EL IDIOMA
+    useEffect(() => {
         document.documentElement.lang = lang
         localStorage.setItem("lang", lang)
     }, [lang])

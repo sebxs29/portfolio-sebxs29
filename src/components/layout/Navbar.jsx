@@ -154,7 +154,6 @@ export default function Navbar() {
   variant="ghost"
   size="icon"
   onClick={() => {
-    console.log("click");
     toggleTheme();
   }}
   className="rounded-full border border-border"

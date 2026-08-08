@@ -41,7 +41,7 @@ export function Section({
         <section
             id={id}
             className={cn(
-                "mx-auto w-full max-w-6xl px-6 py-24 md:py-32",
+                "mx-auto w-full max-w-6xl px-6 py-14 md:py-22",
                 className
             )}
         >

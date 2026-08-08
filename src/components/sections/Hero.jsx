@@ -30,7 +30,7 @@ const Hero = () => {
     /* Hero */
     <section
       id="home"
-      className="relative overflow-hidden pt-29 pb-24 md:pt-36 md:pb-32"
+      className="relative overflow-hidden pt-19 pb-14 md:pt-26 md:pb-22"
     >
 
       {/* Resplandor decorativo del fondo */}

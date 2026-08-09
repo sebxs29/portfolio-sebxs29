@@ -44,4 +44,14 @@ export default {
             },
         ],
     },
+    skills: {
+        title: "Habilidades",
+        subtitle: "Tecnologías que utilizo para diseñar, desarollar y desplegar productos",
+        categories: {
+            frontend: "Frontend",
+            backend: "Backend",
+            databases: "Bases de datos",
+            tools: "Herramientas"
+        }
+    }
 }

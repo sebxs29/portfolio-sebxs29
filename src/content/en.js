@@ -44,4 +44,14 @@ export default {
                 },
             ],
     },
+    skills: {
+        title: "Skills",
+        subtitle: "Technologies I use to design, build and ship products",
+        categories: {
+            frontend: "Frontend",
+            backend: "Backend",
+            databases: "Databases",
+            tools: "Tools"
+        }
+    }
 }

@@ -6,7 +6,7 @@ export const profile = {
     email: "sebas29t@gmail.com",
     
     github: "https://github.com/sebxs29",
-    linkedin: "https://www.linkedin.com/",
+    linkedin: "https://www.linkedin.com/in/sebxs29/",
 
     location: "Quito, Ecuador",
 

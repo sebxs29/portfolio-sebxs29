@@ -53,5 +53,29 @@ export default {
             databases: "Databases",
             tools: "Tools"
         }
+    },
+    projects: {
+        title: "Featured Projects",
+        subtitle: "Selected work that show how I think and build",
+        code: "GitHub",
+        demo: "Live Demo",
+        items: [
+            {
+                name: "QuitoCare",
+                description: "Telemedicine web application developed with React and Firebase, focused on providing a simple and accesible experience for patiens"
+            },
+            {
+                name: "Gym Management System",
+                description: "Desktop application developed with JavaFX and PostgreSQL to manage clients, trainers, plans and memberships"
+            }
+        ]
+    },
+    contact: {
+        title: "Let's Work Together",
+        subtitle: "Open to new roles, freelance projects and collaborations. The fastest way to reach me is email",
+        emailLabel: "Email",
+        githubLabel: "GitHub",
+        linkedinLabel: "LinkedIn",
+        cta: "Send an email"
     }
 }

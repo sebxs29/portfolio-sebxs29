@@ -62,11 +62,11 @@ export default {
         items: [
             {
                 name: "QuitoCare",
-                description: "Telemedicine web application developed with React and Firebase, focused on providing a simple and accesible experience for patiens"
+                description: "Telemedicine web platform designed to facilitate access to healthcare services through a simple, intuitive and accessible experience for patients."
             },
             {
                 name: "Gym Management System",
-                description: "Desktop application developed with JavaFX and PostgreSQL to manage clients, trainers, plans and memberships"
+                description: "Desktop application for managing clients, trainers, plans and memberships, centralizing gym administration in a single platform."
             }
         ]
     },
@@ -77,5 +77,9 @@ export default {
         githubLabel: "GitHub",
         linkedinLabel: "LinkedIn",
         cta: "Send an email"
+    },
+    footer: {
+        rights: "All rights reserved",
+        built: "See you around"
     }
 }

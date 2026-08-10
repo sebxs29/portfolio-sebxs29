@@ -56,17 +56,17 @@ export default {
     },
     projects: {
         title: "Proyectos Destacados",
-        subtitle: "Proyectos seleccionados que muestran cómo pienso y desarollo",
+        subtitle: "Proyectos seleccionados que muestran cómo pienso y desarrollo",
         code: "GitHub",
         demo: "Ver Demo",
         items: [
             {
                 name: "QuitoCare",
-                description: "Aplicación web de telemedicina desarollada con React y Firebase, enfocada en ofrecer una experiencia sencilla y accesible para los pacientes"
+                description: "Plataforma web de telemedicina diseñada para facilitar el acceso a servicios médicos mediante una experiencia sencilla, intuitiva y accesible para los pacientes."
             },
             {
                 name: "Sistema de Gestión de Gimnasio",
-                description: "Aplicación de escritorio desarollada con JavaFX y PostgreSQL para gestionar clientes, entrenadores, planes y membresías"
+                description: "Aplicación de escritorio para gestionar clientes, entrenadores, planes y membresías, centralizando la administración del gimnasio en una sola plataforma."
             }
         ]
     },
@@ -77,6 +77,10 @@ export default {
         githubLabel: "GitHub",
         linkeindLabel: "LinkedIn",
         cta: "Enviar un correo"
+    },
+    footer: {
+        rights: "Todos los derechos reservados",
+        built: "Nos vemos"
     }
 
 }

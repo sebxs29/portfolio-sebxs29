@@ -31,7 +31,9 @@ const meta = [
 
 const Projects = () => {
 
+    // TEXTO SEGÚN EL IDIOMA
     const { t } = useSite()
+    
   return (
     
     <Section

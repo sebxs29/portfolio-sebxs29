@@ -43,7 +43,7 @@ const Contact = () => {
   return (
     <section
         id="contact"
-        className="mx-auto w-full max-w-6xl px-6 py-24 md:py-29"
+        className="mx-auto w-full max-w-6xl px-6 py-20 md:py-22"
     >
         <Reveal>
             {/* CONTENEDOR CUADRADO */}

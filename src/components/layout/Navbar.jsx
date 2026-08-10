@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
 // Iconos
-import { Moon, Sun, Menu } from "lucide-react";
+import { Moon, Sun, Menu, X } from "lucide-react";
 
 // Funciones auxiliares
 
@@ -20,9 +20,6 @@ import { useSite } from "@/context/SiteContext";
 // Componentes reutilizables de shadcn/ui
 import { Button } from "@/components/ui/button";
 
-// Sheet es un panel lateral de shadcn/ui que gestiona automáticamente
-// la apertura, cierre, accesibilidad y animaciones del menú móvil.
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export default function Navbar() {
 
@@ -149,15 +146,13 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Cambia modo claro y oscuro*/}
+          {/* Cambia entre modo claro y oscuro */}
           <Button
-  variant="ghost"
-  size="icon"
-  onClick={() => {
-    toggleTheme();
-  }}
-  className="rounded-full border border-border"
->
+            variant="ghost"
+            size="icon"
+            onClick={toggleTheme}
+            className="rounded-full border border-border"
+          >
             {theme === "dark" ? (
                 <Sun className="size-4" />
             ) : (
@@ -167,39 +162,56 @@ export default function Navbar() {
 
         {/*Menú móvil*/}
 
-        <Sheet open={open} onOpenChange={setOpen}>
+        {/* Botón que abre y cierra el menú */}
+        <Button
+          variant="ghost"
+          size="icon"
 
-          {/*Boton que abre el panel*/}
-          <SheetTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="rounded-full border border-border md:hidden"
-            >
-              <Menu className="size-4" />
-            </Button>
-          </SheetTrigger>
+          // Invierte el estado del menú: abierto ↔ cerrado
+          onClick={() => setOpen((v) => !v)}
 
-          {/*Panel lateral */}
-          <SheetContent side="right" className="w-72">
+          aria-label="Toggle menu"
+          aria-expanded={open}
 
-            {/* Enlaces del menú móvil */}
-            <div className="mx-6 mt-2 space-y-1 rounded-2xl glass-panel p-4 md:hidden">
-              {links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </SheetContent>
-</Sheet>
+          // Solo aparece en pantallas menores a md
+          className="rounded-full border border-border md:hidden"
+        >
+          {/* Cambia el icono dependiendo del estado */}
+          {open ? (
+            <X className="size-4" />
+          ) : (
+            <Menu className="size-4" />
+          )}
+        </Button>
         </div>
       </nav>
+
+      {/* Muestra el menú solamente cuando open es true */}
+      {open ? (
+        <motion.ul
+          // Animación de entrada
+          initial={{ opacity: 0, y: -8}}
+          animate={{ opacity: 1, y: 0}}
+          className="mx-6 mt-2 space-y-1 rounded-2xl glass-panel p-4 md:hidden"
+        >
+          {/* Genera cada enlace del menú */}
+          {links.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+
+                // Cierra el menú al seleccionar un enlace
+                onClick={() => setOpen(false)}
+                
+                className="block rounded-lg px-3 py-2 text-sm text-muted-foreground
+                  transition-colors hover:bg-secondary hover:text-foreground"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </motion.ul>
+      ) : null}
     </motion.header>
   );
 }

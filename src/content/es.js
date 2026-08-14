@@ -82,5 +82,10 @@ export default {
         rights: "Todos los derechos reservados",
         built: "Nos vemos"
     }
-
+    ,
+    notFound: {
+        title: "Página No Encontrada",
+        description: "La página que estás buscando no existe o ha sido movida.",
+        back: "Volver al Inicio"
+    }
 }

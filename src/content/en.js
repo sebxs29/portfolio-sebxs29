@@ -81,5 +81,10 @@ export default {
     footer: {
         rights: "All rights reserved",
         built: "See you around"
+    },
+    notFound: {
+        titile: "Page Not Found",
+        description: "The page you are looking for does not exist or has been moved.",
+        back: "Back to Home"
     }
 }

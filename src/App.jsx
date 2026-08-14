@@ -1,27 +1,15 @@
-import Navbar from "@/components/layout/Navbar"
-import Hero from "@/components/sections/Hero"
-import About from "@/components/sections/About"
-import Skills from "@/components/sections/Skills"
-import Projects from "@/components/sections/Projects"
-import Contact from "@/components/sections/Contact"
-import Footer from "@/components/layout/Footer"
+import Landing from "@/pages/Landing"
+import NotFound from "@/pages/NotFound"
 
 const App = () => {
-  return (
-    <div className="min-h-screen bg-background">
 
-    <Navbar/>
-    <main>
-      <Hero/>
-      <About/>
-      <Skills/>
-      <Projects/>
-      <Contact/>
-    </main>
-    <Footer/>
+  const path = window.location.pathname
 
-    </div>
-  )
+  if (path !== "/") {
+    return <NotFound/>
+  }
+  return <Landing/>
+  
 }
 
 export default App

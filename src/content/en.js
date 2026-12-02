@@ -1,9 +1,15 @@
 export default {
     nav: {
+        label: "Main navigation",
+        language: "Language",
         home: "Home",
         projects: "Projects",
         about: "About",
-        contact: "Contact"
+        contact: "Contact",
+        openMenu: "Open navigation menu",
+        closeMenu: "Close navigation menu",
+        switchToLightTheme: "Switch to light theme",
+        switchToDarkTheme: "Switch to dark theme"
     },
         hero: {
         role: "Software Developer",
@@ -56,9 +62,10 @@ export default {
     },
     projects: {
         title: "Featured Projects",
-        subtitle: "Selected work that show how I think and build",
+        subtitle: "Selected projects that show how I think and build",
         code: "GitHub",
         demo: "Live Demo",
+        previewAlt: "{name} project preview",
         items: [
             {
                 name: "QuitoCare",
@@ -67,6 +74,10 @@ export default {
             {
                 name: "Gym Management System",
                 description: "Desktop application for managing clients, trainers, plans and memberships, centralizing gym administration in a single platform."
+            },
+            {
+                name: "Personal Finance",
+                description: "Full-stack web application for managing personal finance, allowing users to track income and expenses, monitor their balance, and organize financial transactions through an intuitive dashboard."
             }
         ]
     },
@@ -83,7 +94,7 @@ export default {
         built: "See you around"
     },
     notFound: {
-        titile: "Page Not Found",
+        title: "Page Not Found",
         description: "The page you are looking for does not exist or has been moved.",
         back: "Back to Home"
     }

@@ -40,6 +40,7 @@ export function Section({
     return(
         <section
             id={id}
+            aria-labelledby={`${id}-title`}
             className={cn(
                 "mx-auto w-full max-w-6xl px-6 py-10 md:py-14",
                 className
@@ -56,7 +57,7 @@ export function Section({
                 )}
 
                 {/*Titulo */}
-                <h2 className="mt-4 text-3xl font-semibold text-foreground md:text-4xl">
+                <h2 id={`${id}-title`} className="mt-4 text-3xl font-semibold text-foreground md:text-4xl">
                     {title}
                 </h2>
 

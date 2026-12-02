@@ -5,10 +5,10 @@ import { motion } from "motion/react"
 import { ArrowLeft, TriangleAlert } from "lucide-react"
 
 // COMPONENTES
-import { Button } from "@/components/ui/button"
+import { ButtonLink } from "@/components/ui/button-link"
 
 // CONTEXTO
-import { useSite } from "@/context/SiteContext"
+import { useSite } from "@/context/useSite"
 
 const NotFound = () => {
 
@@ -22,7 +22,7 @@ const NotFound = () => {
             <div
                 aria-hidden
                 className="pointer-events-none absolute left-1/2 top-1/2
-                h-[30rem] w-[30rem] -translate-x-1/2 -translate-y-1/2
+                h-120 w-120 -translate-x-1/2 -translate-y-1/2
                 rounded-full bg-primary/10 blur-[120px]"
             />
 
@@ -61,10 +61,10 @@ const NotFound = () => {
                 </p>
 
                 {/* BOTON */}
-                <Button
+                <ButtonLink
                     size="lg"
                     className="mt-8 group rounded-xl bg-primary hover:bg-primary-hover"
-                    render={<a href="/" />}
+                    href="/"
                 >
                     <ArrowLeft
                         className="size-4 transition-transform duration-200
@@ -72,7 +72,7 @@ const NotFound = () => {
                     />
 
                     {t.notFound.back}
-                </Button>
+                </ButtonLink>
 
             </motion.div>
 

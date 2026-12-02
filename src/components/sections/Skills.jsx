@@ -8,7 +8,7 @@ import { GrMysql } from "react-icons/gr";
 import { Section, Reveal } from "./Section";
 
 // CONTEXTO
-import { useSite } from "@/context/SiteContext";
+import { useSite } from "@/context/useSite";
 
 // CADA GRUPO CORRESPONDE A UNA CATEGORIA
 const groups = [

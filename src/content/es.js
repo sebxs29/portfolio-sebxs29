@@ -1,12 +1,18 @@
 export default {
     nav: {
+        label: "Navegación principal",
+        language: "Idioma",
         home: "Inicio",
         projects: "Proyectos",
         about: "Sobre mí",
-        contact: "Contacto"
+        contact: "Contacto",
+        openMenu: "Abrir menú de navegación",
+        closeMenu: "Cerrar menú de navegación",
+        switchToLightTheme: "Cambiar al tema claro",
+        switchToDarkTheme: "Cambiar al tema oscuro"
     },
     hero: {
-        role: "Desarollador de Software",
+        role: "Desarrollador de Software",
         viewProjects: "Ver proyectos",
         downloadCv: "Descargar CV",
         available: "Disponible para nuevas oportunidades",
@@ -46,7 +52,7 @@ export default {
     },
     skills: {
         title: "Habilidades",
-        subtitle: "Tecnologías que utilizo para diseñar, desarollar y desplegar productos",
+        subtitle: "Tecnologías que utilizo para diseñar, desarrollar y desplegar productos",
         categories: {
             frontend: "Frontend",
             backend: "Backend",
@@ -59,6 +65,7 @@ export default {
         subtitle: "Proyectos seleccionados que muestran cómo pienso y desarrollo",
         code: "GitHub",
         demo: "Ver Demo",
+        previewAlt: "Vista previa del proyecto {name}",
         items: [
             {
                 name: "QuitoCare",
@@ -67,6 +74,10 @@ export default {
             {
                 name: "Sistema de Gestión de Gimnasio",
                 description: "Aplicación de escritorio para gestionar clientes, entrenadores, planes y membresías, centralizando la administración del gimnasio en una sola plataforma."
+            },
+            {
+                name: "Personal Finance",
+                description: "Aplicación web full-stack para la gestión de finanzas personales, que permite registrar ingresos y gastos, monitorear el balance y organizar transacciones financieras mediante un panel intuitivo"
             }
         ]
     },
@@ -75,14 +86,13 @@ export default {
         subtitle: "Abierto a nuevas oportunidades, proyectos freelance y colaboraciones. La forma más rápida de contactarme es por correo",
         emailLabel: "Correo",
         githubLabel: "GitHub",
-        linkeindLabel: "LinkedIn",
+        linkedinLabel: "LinkedIn",
         cta: "Enviar un correo"
     },
     footer: {
         rights: "Todos los derechos reservados",
         built: "Nos vemos"
-    }
-    ,
+    },
     notFound: {
         title: "Página No Encontrada",
         description: "La página que estás buscando no existe o ha sido movida.",

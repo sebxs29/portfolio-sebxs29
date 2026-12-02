@@ -3,10 +3,10 @@ import { profile } from "@/data/profile"
 
 // COMPONENTES
 import { Reveal } from "./Section"
-import { Button } from "../ui/button"
+import { ButtonLink } from "../ui/button-link"
 
 // CONTEXTO
-import { useSite } from "@/context/SiteContext"
+import { useSite } from "@/context/useSite"
 
 // ICONOS
 import { MdOutlineAlternateEmail } from "react-icons/md"
@@ -43,6 +43,7 @@ const Contact = () => {
   return (
     <section
         id="contact"
+        aria-labelledby="contact-title"
         className="mx-auto w-full max-w-6xl px-6 py-20 md:py-22"
     >
         <Reveal>
@@ -65,7 +66,7 @@ const Contact = () => {
                             04
                         </span>
 
-                        <h2 className="mt-4 text-3xl font-semibold text-foreground md:text-4xl">
+                        <h2 id="contact-title" className="mt-4 text-3xl font-semibold text-foreground md:text-4xl">
                             {t.contact.title}
                         </h2>
                         
@@ -74,70 +75,58 @@ const Contact = () => {
                         </p>
 
                         {/* BOTÓN PRINCIPAL DE EMAIL */}
-                        <Button
+                        <ButtonLink
                             size="lg"
                             className="mt-8 rounded-xl bg-primary hover:bg-primary-hover"
-                            render={
-                                <a
-                                    href={`mailto:${profile.email}`}
-                                />
-                            }
+                            href={`mailto:${profile.email}`}
                         >
                             <MdOutlineAlternateEmail className="size-4"/>
                             {t.contact.cta}
-                        </Button>
+                        </ButtonLink>
                     </div>
                     
 
                     {/* ENLACES */}
                     <ul className="space-y-3">
-                        {links.map((link) => (
-                            <li key={link.label}>
+                        {links.map((link) => {
+                            const isExternal = link.href.startsWith("http")
 
-                                <a
-                                    href={link.href}
-
-                                    // Solo enlaces externos abren nueva pestaña
-                                    target={
-                                        link.href.startsWith("http")
-                                            ? "_blank"
-                                            : undefined
-                                    }
-
-                                    // Seguridad al abrir enlaces externos
-                                    rel="noopener noreferrer"
-                                    className="group flex items-center gap-4 rounded-2xl border border-border
-                                        bg-background/40 p-5 transition-all duration-300
-                                        hover:-translate-y-0.5 hover:border-accent/40"
-                                >
-
-                                    {/* ICONO */}
-                                    <span className="flex size-10 items-center justify-center
-                                        rounded-xl bg-primary/10 text-accent"
+                            return (
+                                <li key={link.label}>
+                                    <a
+                                        href={link.href}
+                                        target={isExternal ? "_blank" : undefined}
+                                        rel={isExternal ? "noopener noreferrer" : undefined}
+                                        className="group flex items-center gap-4 rounded-2xl border border-border
+                                            bg-background/40 p-5 transition-all duration-300
+                                            hover:-translate-y-0.5 hover:border-accent/40"
                                     >
-                                        <link.icon className="size-5"/>
-                                    </span>
 
-                                    {/* INFORMACION */}
-                                    <span className="min-w-0 flex-1">
-
-                                        <span className="block text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                                            {link.label}
+                                        {/* ICONO */}
+                                        <span className="flex size-10 items-center justify-center
+                                            rounded-xl bg-primary/10 text-accent"
+                                        >
+                                            <link.icon className="size-5"/>
                                         </span>
 
-                                        <span className="block truncate text-sm text-foreground">
-                                            {link.value}
+                                        {/* INFORMACION */}
+                                        <span className="min-w-0 flex-1">
+                                            <span className="block text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                                                {link.label}
+                                            </span>
+                                            <span className="block truncate text-sm text-foreground">
+                                                {link.value}
+                                            </span>
                                         </span>
-                                    </span>
 
-                                    {/* FLECHA*/}
-                                    <FiArrowUpRight className="size-4 text-muted-foreground transition-all
-                                        group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-                                    />
-                                </a>
-
-                            </li>
-                        ))}
+                                        {/* FLECHA*/}
+                                        <FiArrowUpRight className="size-4 text-muted-foreground transition-all
+                                            group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+                                        />
+                                    </a>
+                                </li>
+                            )
+                        })}
 
                     </ul>
                 </div>

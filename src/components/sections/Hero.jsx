@@ -2,14 +2,14 @@
 import { profile } from "@/data/profile";
 
 // CONTEXTO
-import { useSite } from "@/context/SiteContext";
+import { useSite } from "@/context/useSite";
 
 // ANIMACIONES
 import { motion } from "motion/react";
 
 // COMPONENTES UI
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 
 // ICONOS
 import {
@@ -86,29 +86,30 @@ const Hero = () => {
           <div className="mt-10 flex flex-wrap gap-3">
 
             {/* Botón hacia proyectos */}
-            <Button
+            <ButtonLink
               size="lg"
               className="group rounded-xl bg-primary hover:bg-primary-hover"
-              render={<a href="#projects" />}
+              href="#projects"
             >
               {t.hero.viewProjects}
 
               {/* Se anima cuando el botón recibe hover */}
               <ArrowRightFromLine className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </Button>
+            </ButtonLink>
 
             {/* Botón para descargar el CV */}
-            <Button
+            <ButtonLink
               size="lg"
               variant="outline"
               className="group rounded-xl border-border"
-              render={<a href="/cv.pdf" download />}
+              href={profile.resume}
+              download
             >
               {/* Se anima cuando el botón recibe hover */}
               <ArrowDownFromLine className="size-4 transition-transform duration-200 group-hover:translate-y-0.5" />
 
               {t.hero.downloadCv}
-            </Button>
+            </ButtonLink>
 
           </div>
 

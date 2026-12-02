@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 import { profile } from "@/data/profile";
 
 // TEMA, IDIOMA Y TRADUCCIONES
-import { useSite } from "@/context/SiteContext";
+import { useSite } from "@/context/useSite";
 
 // Componentes reutilizables de shadcn/ui
 import { Button } from "@/components/ui/button";
@@ -70,7 +70,7 @@ export default function Navbar() {
       className="fixed inset-x-0 top-0 z-50"
     >
       <nav
-        aria-label="Main"
+        aria-label={t.nav.label}
 
         // cn() combina clases de Tailwind de forma condicional y evita conflictos.
         className={cn(
@@ -129,11 +129,14 @@ export default function Navbar() {
           <div
             className="flex items-center rounded-full border border-border p-0.5"
             role="group"
+            aria-label={t.nav.language}
           >
             {["en", "es"].map((code) => (
               <button
                 key={code}
+                type="button"
                 onClick={() => setLang(code)}
+                aria-pressed={lang === code}
                 className={cn(
                   "rounded-full px-2.5 py-1 text-xs font-medium uppercase transition-colors",
                   lang === code
@@ -151,6 +154,11 @@ export default function Navbar() {
             variant="ghost"
             size="icon"
             onClick={toggleTheme}
+            aria-label={
+              theme === "dark"
+                ? t.nav.switchToLightTheme
+                : t.nav.switchToDarkTheme
+            }
             className="rounded-full border border-border"
           >
             {theme === "dark" ? (
@@ -166,12 +174,14 @@ export default function Navbar() {
         <Button
           variant="ghost"
           size="icon"
+          type="button"
 
           // Invierte el estado del menú: abierto ↔ cerrado
           onClick={() => setOpen((v) => !v)}
 
-          aria-label="Toggle menu"
+          aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
           aria-expanded={open}
+          aria-controls={open ? "mobile-navigation" : undefined}
 
           // Solo aparece en pantallas menores a md
           className="rounded-full border border-border md:hidden"
@@ -189,6 +199,8 @@ export default function Navbar() {
       {/* Muestra el menú solamente cuando open es true */}
       {open ? (
         <motion.ul
+          id="mobile-navigation"
+          aria-label={t.nav.label}
           // Animación de entrada
           initial={{ opacity: 0, y: -8}}
           animate={{ opacity: 1, y: 0}}

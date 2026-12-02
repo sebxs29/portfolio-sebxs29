@@ -1,5 +1,5 @@
 // IDIOMA Y CONTENIDO
-import { useSite } from "@/context/SiteContext";
+import { useSite } from "@/context/useSite";
 
 // COMPONENTES REUTILIZABLES
 import { Section, Reveal } from "./Section";

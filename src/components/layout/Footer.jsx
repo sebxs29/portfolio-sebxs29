@@ -1,5 +1,5 @@
 // CONTEXTO
-import { useSite } from "@/context/SiteContext";
+import { useSite } from "@/context/useSite";
 
 // INFORMACIÓN GENERAL
 import { profile } from "@/data/profile";

@@ -1,13 +1,14 @@
 // IMAGENES
 import project1 from "@/assets/project-1.png"
 import project2 from "@/assets/project-2.png"
+import project3 from "@/assets/project-3.png"
 
 // CONTEXTO
-import { useSite } from "@/context/SiteContext"
+import { useSite } from "@/context/useSite"
 
 // COMPONENTES
 import { Section, Reveal } from "./Section"
-import { Button } from "../ui/button"
+import { ButtonLink } from "../ui/button-link"
 
 // ICONOS
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa"
@@ -25,6 +26,12 @@ const meta = [
         image: project2,
         tech: ["Java", "JavaFX", "PostgreSQL", "Maven"],
         github: "https://github.com/sebxs29/sistema-gimnasio"
+    },
+    {
+        image: project3,
+        tech: ["React", "Vite", "Java", "Spring Boot", "PostgreSQL", "Tailwind CSS"],
+        github: "https://github.com/sebxs29/personal-finance",
+        demo: "https://personal-finance29.vercel.app/"
     }
 ]
 
@@ -56,11 +63,11 @@ const Projects = () => {
                         <div className="relative overflow-hidden border-b border-border">
                             <img
                                 src={meta[i].image}
-                                alt={`${project.name} project preview`}
+                                alt={t.projects.previewAlt.replace("{name}", project.name)}
                                 loading="lazy"
                                 width={1280}
                                 height={800}
-                                className="aspect-[16/10] w-full object-cover transition-transform
+                                className="aspect-16/10 w-full object-cover transition-transform
                                     duration-700 group-hover:scale-[1.04]"
                             />
                         </div>
@@ -91,42 +98,30 @@ const Projects = () => {
                             <div className="mt-6 flex flex-wrap gap-3">
 
                                 {/* GITHUB */}
-                                <Button
+                                <ButtonLink
                                     size="sm"
                                     variant="outline"
                                     className="rounded-lg border-border"
-                                    render={
-                                        <a
-                                            href={meta[i].github}
-
-                                            // Abre el repositorio en una nueva pestaña
-                                            target="_blank"
-
-                                            // Evita que la nueva pestaña tenga acceso a la página original
-                                            rel="noopener noreferrer"
-                                        />
-                                    }
+                                    href={meta[i].github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
                                 >
                                     <FaGithub className="size-4"/>
                                     {t.projects.code}
-                                </Button>
+                                </ButtonLink>
 
                                 {/* DEMO, SOLO SI EL PROYECTO TIENE UNA */}
                                 {meta[i].demo && (
-                                    <Button
+                                    <ButtonLink
                                         size="sm"
                                         className="rounded-lg bg-primary hover:bg-primary-hover"
-                                        render={
-                                            <a
-                                                href={meta[i].demo}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                            />
-                                        }
+                                        href={meta[i].demo}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
                                     >
                                         <FaExternalLinkAlt className="size-4"/>
                                         {t.projects.demo}
-                                    </Button>
+                                    </ButtonLink>
                                 )}
                             </div>
                         </div>

@@ -12,5 +12,5 @@ export const profile = {
 
     available: true,
 
-    resume: "/cv.pdf",
+    resume: "/CV_Juan_Sebastian_Toapanta.pdf",
 }
